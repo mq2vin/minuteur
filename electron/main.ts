@@ -58,6 +58,8 @@ ipcMain.on('window:maximize', (event) => {
     }
 })
 ipcMain.on('window:close', (event) => getWin(event)?.close())
+ipcMain.on('window:resize', (event, width: number, height: number) => getWin(event)?.setContentSize(width, height))
+ipcMain.on('window:center', (event) => getWin(event)?.center())
 
 ipcMain.handle('open-window', (_e, route: string) => {
     createWindow(route, { width: 1000, height: 400 })

@@ -1,9 +1,10 @@
 import {useTimer} from "react-timer-hook";
 import {useEffect, useState} from "react";
-import {useParams} from "react-router-dom";
+import {useParams, useNavigate} from "react-router-dom";
 
 
 export function Timer() {
+    const navigate = useNavigate();
     const { duration } = useParams();
 
     const swoopAudio = new Audio('./swoop.wav');
@@ -76,6 +77,12 @@ export function Timer() {
                 {percentage == 100 && <button onClick={()=> window.electronAPI.close()}>stop</button>}
                 {percentage !==100 && <button onClick={toggleTimer}>{isRunning ? "Pause" : "Reprendre"}</button>}
                 <button onClick={() => handleRestart(Number(duration))}>Restart</button>
+                <button onClick={() => {
+                    swoopAudio.pause()
+                    navigate('/')
+                    window.electronAPI.resize(500, 250)
+                    window.electronAPI.center()
+                }}>Nouveau minuteur</button>
             </div>
 
             <div role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={80} style={{margin: '30px 50px 0px 50px'}}>

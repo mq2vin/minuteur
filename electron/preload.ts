@@ -6,6 +6,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     minimize: () => ipcRenderer.send('window:minimize'),
     maximize: () => ipcRenderer.send('window:maximize'),
     close: () => ipcRenderer.send('window:close'),
+    resize: (width: number, height: number) => ipcRenderer.send('window:resize', width, height),
+    center: () => ipcRenderer.send('window:center'),
     openWindow: (route: string) => ipcRenderer.invoke('open-window', route),
     onMaximizedChange: (callback: (isMaximized: boolean) => void) => {
         const listener = (_: unknown, isMaximized: boolean) => callback(isMaximized)
