@@ -1,8 +1,11 @@
 import {useState} from "react";
+import { useNavigate } from "react-router-dom";
 
 type time = "hour" | "minute" | "second"
 
 export function Home() {
+    const navigate = useNavigate();
+
     const [hour, setHour] = useState(0);
     const [minute, setMinute] = useState(0);
     const [seconds, setSeconds] = useState(0);
@@ -51,8 +54,9 @@ export function Home() {
                 <button
                     disabled={hour == 0 && minute == 0 && seconds == 0}
                     onClick={() => {
-                        window.electronAPI.openWindow(`/timer/${hour * 3600 + minute * 60 + seconds}`)
-                        window.electronAPI.close()
+                        navigate(`/timer/${hour * 3600 + minute * 60 + seconds}`)
+                        window.electronAPI.resize(1000, 400)
+                        window.electronAPI.center()
                     }}
                 >Lancer</button>
             </div>

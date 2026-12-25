@@ -23,6 +23,8 @@ body,
 .app-window-body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+  display: flex;
+  flex-direction: column;
 }
 /* La fenêtre 7.css remplit toute la fenêtre Electron */
 .app-window {

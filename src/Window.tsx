@@ -13,6 +13,8 @@ declare global {
             minimize: () => void
             maximize: () => void
             close: () => void
+            resize: (width: number, height: number) => void,
+            center: () => void,
             openWindow: (url: string) => void
             onMaximizedChange: (callback: (isMaximized: boolean) => void) => () => void
         }
